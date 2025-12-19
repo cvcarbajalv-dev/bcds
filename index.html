@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi página básica</title>
+    <meta name="description" content="Una página HTML básica." />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --card: #f3f4f6;
+        --border: #e5e7eb;
+        --primary: #2563eb;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+          Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        line-height: 1.5;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(180deg, #eff6ff 0%, transparent 100%);
+      }
+
+      header .container {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 12px;
+      }
+
+      nav a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+
+      main {
+        padding: 24px 0;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 16px 0;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 10px;
+        padding: 10px 12px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div>
+          <h1 style="margin: 0">Mi página</h1>
+          <p class="muted" style="margin: 4px 0 0">HTML básico listo para editar</p>
+        </div>
+        <nav aria-label="Navegación">
+          <a href="#inicio">Inicio</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="inicio" class="card">
+        <h2 style="margin-top: 0">¡Hola!</h2>
+        <p>
+          Este es un ejemplo de <strong>HTML básico</strong> con una estructura simple:
+          <code>header</code>, <code>main</code> y <code>footer</code>.
+        </p>
+        <p class="muted">Edita el texto y listo.</p>
+
+        <button type="button" id="saludar">Haz clic</button>
+        <p id="mensaje" class="muted" aria-live="polite" style="margin-bottom: 0"></p>
+      </section>
+
+      <section id="sobre-mi" style="margin-top: 16px">
+        <h2>Sobre mí</h2>
+        <p>
+          Aquí puedes escribir una breve descripción, agregar una lista o links.
+        </p>
+        <ul>
+          <li>Elemento 1</li>
+          <li>Elemento 2</li>
+          <li>Elemento 3</li>
+        </ul>
+      </section>
+
+      <section id="contacto" style="margin-top: 16px">
+        <h2>Contacto</h2>
+        <form class="card" style="display: grid; gap: 12px">
+          <label>
+            Nombre
+            <input
+              name="nombre"
+              type="text"
+              placeholder="Tu nombre"
+              autocomplete="name"
+              style="display: block; width: 100%; padding: 10px; margin-top: 6px"
+            />
+          </label>
+
+          <label>
+            Email
+            <input
+              name="email"
+              type="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              style="display: block; width: 100%; padding: 10px; margin-top: 6px"
+            />
+          </label>
+
+          <label>
+            Mensaje
+            <textarea
+              name="mensaje"
+              rows="4"
+              placeholder="Escribe tu mensaje..."
+              style="display: block; width: 100%; padding: 10px; margin-top: 6px"
+            ></textarea>
+          </label>
+
+          <button type="submit">Enviar</button>
+          <p class="muted" style="margin: 0">
+            (Este formulario es solo de ejemplo; no envía nada sin backend.)
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <small class="muted">© <span id="anio"></span> Mi página básica</small>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("anio").textContent = String(new Date().getFullYear());
+
+      document.getElementById("saludar").addEventListener("click", () => {
+        document.getElementById("mensaje").textContent = "¡Gracias por hacer clic!";
+      });
+    </script>
+  </body>
+</html>
