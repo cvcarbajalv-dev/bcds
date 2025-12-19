@@ -3,51 +3,671 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mi página</title>
-    <meta name="description" content="HTML básico de ejemplo" />
+    <title>ProductoX — Ahorra tiempo, vende más</title>
+    <meta
+      name="description"
+      content="Landing page moderna y responsive: propuesta de valor clara, beneficios, testimonios, precios y CTA."
+    />
+
+    <meta property="og:title" content="ProductoX — Ahorra tiempo, vende más" />
+    <meta
+      property="og:description"
+      content="Convierte más visitantes con una landing clara, rápida y enfocada en el CTA."
+    />
+    <meta name="theme-color" content="#111827" />
 
     <style>
-      :root { color-scheme: light dark; }
+      :root {
+        color-scheme: light dark;
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.9);
+        --muted: rgba(255, 255, 255, 0.7);
+        --border: rgba(255, 255, 255, 0.14);
+        --brand: #7c3aed;
+        --brand-2: #22c55e;
+        --shadow: 0 18px 55px rgba(0, 0, 0, 0.5);
+        --radius: 16px;
+        --container: 1100px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
+        margin: 0;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
         line-height: 1.5;
-        margin: 0;
-        padding: 2rem;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 10% -10%, rgba(124, 58, 237, 0.35), transparent 60%),
+          radial-gradient(900px 500px at 90% 0%, rgba(34, 197, 94, 0.25), transparent 60%),
+          radial-gradient(900px 700px at 50% 110%, rgba(59, 130, 246, 0.18), transparent 60%),
+          var(--bg);
       }
-      main { max-width: 60rem; margin: 0 auto; }
-      .card {
-        border: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; height: auto; }
+      .container { width: min(100% - 2rem, var(--container)); margin: 0 auto; }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0.75rem;
+        background: #111827;
+        border: 1px solid var(--border);
+        padding: 0.5rem 0.75rem;
+        border-radius: 10px;
+        z-index: 9999;
+      }
+      .skip-link:focus { left: 1rem; }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: color-mix(in oklab, var(--bg) 78%, transparent);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
         border-radius: 12px;
-        padding: 1rem 1.25rem;
+        background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 35%, var(--brand-2)));
+        box-shadow: 0 12px 25px rgba(124, 58, 237, 0.35);
       }
-      code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        padding: 0;
+        margin: 0;
+        align-items: center;
+      }
+      nav a { color: var(--muted); }
+      nav a:hover, nav a:focus-visible { color: var(--text); }
+
+      .actions { display: flex; gap: 0.75rem; align-items: center; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.7rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        font-weight: 600;
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+        transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.24); }
+      .btn:active { transform: translateY(0px); }
+      .btn-primary {
+        border-color: transparent;
+        background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 35%, var(--brand-2)));
+      }
+      .btn-primary:hover { filter: brightness(1.03); }
+
+      .menu-btn {
+        display: none;
+        border-radius: 12px;
+        padding: 0.55rem 0.7rem;
+      }
+      .menu-icon { width: 18px; height: 18px; display: inline-block; }
+      .menu-icon span {
+        display: block;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        margin: 4px 0;
+      }
+
+      /* Sections */
+      section { padding: 4rem 0; }
+      .section-title { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 0.5rem; }
+      .section-subtitle { margin: 0 0 1.5rem; color: var(--muted); max-width: 65ch; }
+
+      /* Hero */
+      .hero { padding: 3.2rem 0 3.6rem; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .kicker {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .kicker strong { color: var(--text); }
+      .hero h1 {
+        font-size: clamp(2rem, 4.4vw, 3.2rem);
+        line-height: 1.08;
+        margin: 0.9rem 0 0.9rem;
+        letter-spacing: -0.02em;
+      }
+      .hero p { margin: 0 0 1.4rem; color: var(--muted); max-width: 60ch; font-size: 1.05rem; }
+      .hero-cta { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
+      .hero-meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.9rem; }
+      .hero-meta strong { color: var(--text); }
+
+      .mock {
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .mock-topbar {
+        display: flex;
+        gap: 0.4rem;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        align-items: center;
+      }
+      .dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.18); }
+      .mock-body { padding: 1rem; }
+      .metric {
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.9rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 0.75rem;
+      }
+      .metric strong { font-size: 1.2rem; }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: var(--w, 60%);
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        border-radius: 999px;
+      }
+
+      /* Cards / grids */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .card {
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 1.1rem 1.1rem;
+      }
+      .card h3 { margin: 0.1rem 0 0.35rem; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      /* Pricing */
+      .price {
+        font-size: 2rem;
+        margin: 0.3rem 0 0.8rem;
+        letter-spacing: -0.02em;
+      }
+      .price span { font-size: 1rem; color: var(--muted); }
+      .list { margin: 0.7rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+      .list li { color: var(--muted); display: flex; gap: 0.55rem; align-items: flex-start; }
+      .check {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.16);
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        margin-top: 2px;
+      }
+      .check svg { width: 12px; height: 12px; }
+
+      /* FAQ */
+      details {
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 0.9rem 1rem;
+      }
+      details + details { margin-top: 0.75rem; }
+      summary { cursor: pointer; font-weight: 700; }
+      summary::marker { color: rgba(255,255,255,0.55); }
+      details p { margin: 0.65rem 0 0; color: var(--muted); }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 2.2rem 0;
+        color: var(--muted);
+      }
+      .footer-grid { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+      .small { font-size: 0.95rem; }
+
+      /* Mobile */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 780px) {
+        nav ul { display: none; }
+        .menu-btn { display: inline-flex; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: 1fr; }
+
+        .mobile-nav {
+          display: none;
+          padding: 0 0 1rem;
+        }
+        .mobile-nav[aria-hidden="false"] { display: block; }
+        .mobile-nav a {
+          display: block;
+          padding: 0.75rem 0;
+          color: var(--muted);
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .mobile-nav a:hover, .mobile-nav a:focus-visible { color: var(--text); }
+      }
     </style>
   </head>
 
   <body>
-    <main>
-      <h1>Hola, mundo</h1>
-      <p>Este es un <strong>HTML básico</strong> listo para empezar.</p>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-      <section class="card" aria-label="Ejemplo">
-        <h2>Contenido de ejemplo</h2>
-        <ul>
-          <li>Estructura mínima (doctype + html/head/body)</li>
-          <li>Meta charset y viewport</li>
-          <li>Un poco de CSS inline opcional</li>
-        </ul>
-        <p id="msg" aria-live="polite"></p>
-        <button id="btn" type="button">Probar JavaScript</button>
+    <header>
+      <div class="container">
+        <div class="nav" role="navigation" aria-label="Navegación principal">
+          <a class="brand" href="#inicio">
+            <span class="logo" aria-hidden="true">PX</span>
+            <span>ProductoX</span>
+          </a>
+
+          <nav aria-label="Secciones">
+            <ul>
+              <li><a href="#beneficios">Beneficios</a></li>
+              <li><a href="#como-funciona">Cómo funciona</a></li>
+              <li><a href="#testimonios">Testimonios</a></li>
+              <li><a href="#precios">Precios</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </nav>
+
+          <div class="actions">
+            <a class="btn" href="#precios">Ver planes</a>
+            <a class="btn btn-primary" href="#cta">Empezar ahora</a>
+            <button
+              class="btn menu-btn"
+              id="menuBtn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobileNav"
+            >
+              <span class="menu-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span class="sr-only">Abrir menú</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+          <a href="#beneficios">Beneficios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#precios">Precios</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="kicker">
+                <strong>Nuevo</strong>
+                <span>Tu landing lista en minutos</span>
+              </div>
+
+              <h1>
+                Convierte visitantes en clientes con una landing clara, rápida y enfocada.
+              </h1>
+              <p>
+                ProductoX te ayuda a presentar tu propuesta de valor, capturar leads y medir resultados.
+                Sin complicaciones: contenido + CTA + métricas.
+              </p>
+
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#cta">Crear mi landing</a>
+                <a class="btn" href="#beneficios">Ver beneficios</a>
+              </div>
+
+              <p class="hero-meta">
+                <strong>Sin tarjeta</strong> · Configuración en <strong>10 min</strong> · Soporte en español
+              </p>
+            </div>
+
+            <div class="mock" aria-label="Vista previa del producto">
+              <div class="mock-topbar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span style="margin-left:0.5rem; color: rgba(255,255,255,0.6); font-weight:600;">Panel</span>
+              </div>
+              <div class="mock-body">
+                <div class="metric">
+                  <span class="badge">Conversión</span>
+                  <strong>+32%</strong>
+                  <div class="bar"><span style="--w: 72%"></span></div>
+                </div>
+                <div class="metric">
+                  <span class="badge">Leads</span>
+                  <strong>148</strong>
+                  <div class="bar"><span style="--w: 58%"></span></div>
+                </div>
+                <div class="metric" style="margin-bottom:0;">
+                  <span class="badge">Tiempo de carga</span>
+                  <strong>0.9s</strong>
+                  <div class="bar"><span style="--w: 84%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios">
+        <div class="container">
+          <h2 class="section-title">Beneficios que se notan desde el día 1</h2>
+          <p class="section-subtitle">
+            Una buena landing responde rápido a 3 preguntas: ¿qué es?, ¿para quién es? y ¿qué gano si lo pruebo?
+          </p>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge">Mensaje</span>
+              <h3>Propuesta de valor clara</h3>
+              <p>Texto corto, orientado a beneficios y con un CTA visible desde el primer scroll.</p>
+            </article>
+            <article class="card">
+              <span class="badge">Velocidad</span>
+              <h3>Rápida y responsive</h3>
+              <p>Diseño adaptable a móvil, tablet y desktop para no perder conversiones.</p>
+            </article>
+            <article class="card">
+              <span class="badge">Confianza</span>
+              <h3>Prueba social</h3>
+              <p>Testimonios, resultados y respuestas a objeciones (FAQ) para decidir más rápido.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona">
+        <div class="container">
+          <h2 class="section-title">Cómo funciona</h2>
+          <p class="section-subtitle">Tres pasos simples para lanzar y medir tu landing.</p>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge">1</span>
+              <h3>Define tu oferta</h3>
+              <p>Producto, problema y resultado esperado. Mientras más concreto, mejor convierte.</p>
+            </article>
+            <article class="card">
+              <span class="badge">2</span>
+              <h3>Activa el CTA</h3>
+              <p>Un botón principal (y uno secundario) con una acción clara: demo, registro o WhatsApp.</p>
+            </article>
+            <article class="card">
+              <span class="badge">3</span>
+              <h3>Mide y mejora</h3>
+              <p>Itera texto y oferta. Pequeños cambios suelen subir mucho la conversión.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonios">
+        <div class="container">
+          <h2 class="section-title">Testimonios</h2>
+          <p class="section-subtitle">Ejemplos (reemplázalos por testimonios reales de tu negocio).</p>
+
+          <div class="grid-3">
+            <article class="card">
+              <p>“En 1 semana duplicamos los leads. La estructura de la landing nos obligó a ser más claros.”</p>
+              <p style="margin-top:0.85rem;"><strong>Ana</strong> · Marketing</p>
+            </article>
+            <article class="card">
+              <p>“La página carga rápido en móvil y el CTA quedó perfecto. Subió la conversión sin tocar ads.”</p>
+              <p style="margin-top:0.85rem;"><strong>Diego</strong> · Ecommerce</p>
+            </article>
+            <article class="card">
+              <p>“Lo mejor fue el FAQ: bajaron las preguntas repetidas y la gente compra con menos fricción.”</p>
+              <p style="margin-top:0.85rem;"><strong>Carla</strong> · SaaS</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="precios">
+        <div class="container">
+          <h2 class="section-title">Precios</h2>
+          <p class="section-subtitle">Planes de ejemplo. Ajusta nombres, beneficios y moneda.</p>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge">Starter</span>
+              <p class="price">$0 <span>/ prueba</span></p>
+              <a class="btn btn-primary" href="#cta">Probar</a>
+              <ul class="list">
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  1 landing
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  Plantilla base
+                </li>
+              </ul>
+            </article>
+
+            <article class="card" style="border-color: rgba(124, 58, 237, 0.45); background: rgba(124, 58, 237, 0.09);">
+              <span class="badge">Pro</span>
+              <p class="price">$19 <span>/ mes</span></p>
+              <a class="btn btn-primary" href="#cta">Elegir Pro</a>
+              <ul class="list">
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  5 landings
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  Secciones + testimonios + FAQ
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  Soporte prioritario
+                </li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="badge">Business</span>
+              <p class="price">$49 <span>/ mes</span></p>
+              <a class="btn btn-primary" href="#cta">Hablar con ventas</a>
+              <ul class="list">
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  Landings ilimitadas
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                  Integraciones (email/CRM)
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+          <p class="section-subtitle">Responde objeciones típicas antes de que te las pregunten.</p>
+
+          <details>
+            <summary>¿Qué debería poner en el CTA?</summary>
+            <p>Una acción concreta: “Agendar demo”, “Probar gratis”, “Hablar por WhatsApp” o “Recibir cotización”.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto texto es recomendable?</summary>
+            <p>Lo suficiente para entender el valor. Una regla práctica: párrafos cortos, bullets y una sola promesa principal.</p>
+          </details>
+          <details>
+            <summary>¿Esto sirve para cualquier negocio?</summary>
+            <p>Sí. Solo cambia el contenido: propuesta de valor, beneficios, prueba social y el CTA (lead o venta directa).</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="cta">
+        <div class="container">
+          <div class="card" style="display:grid; gap: 0.6rem; padding: 1.4rem;">
+            <h2 class="section-title" style="margin:0;">¿Listo para lanzar?</h2>
+            <p class="section-subtitle" style="margin:0; max-width: 75ch;">
+              Cambia “ProductoX” por tu marca y reemplaza el copy de ejemplo. Si quieres, también te lo adapto a tu negocio.
+            </p>
+            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:0.6rem;">
+              <a class="btn btn-primary" href="#inicio">Volver arriba</a>
+              <a class="btn" href="#precios">Ver precios</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <script>
-      const msg = document.getElementById('msg');
-      const btn = document.getElementById('btn');
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="brand" aria-label="Marca">
+            <span class="logo" aria-hidden="true">PX</span>
+            <span>ProductoX</span>
+          </div>
+          <div class="small">© <span id="year"></span> ProductoX. Todos los derechos reservados.</div>
+        </div>
+      </div>
+    </footer>
 
-      btn.addEventListener('click', () => {
-        msg.textContent = `Funciona. Hora: ${new Date().toLocaleTimeString()}`;
-      });
+    <script>
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+
+      function setMobileNavOpen(open) {
+        if (!menuBtn || !mobileNav) return;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileNavOpen(!isOpen);
+        });
+
+        // Cerrar el menú al hacer click en un link
+        mobileNav.addEventListener('click', (e) => {
+          const target = e.target;
+          if (target instanceof HTMLElement && target.closest('a')) setMobileNavOpen(false);
+        });
+
+        // Cerrar con Escape
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setMobileNavOpen(false);
+        });
+      }
     </script>
   </body>
 </html>
