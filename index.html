@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi página</title>
+    <meta name="description" content="HTML básico de ejemplo" />
+
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 2rem;
+      }
+      main { max-width: 60rem; margin: 0 auto; }
+      .card {
+        border: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Hola, mundo</h1>
+      <p>Este es un <strong>HTML básico</strong> listo para empezar.</p>
+
+      <section class="card" aria-label="Ejemplo">
+        <h2>Contenido de ejemplo</h2>
+        <ul>
+          <li>Estructura mínima (doctype + html/head/body)</li>
+          <li>Meta charset y viewport</li>
+          <li>Un poco de CSS inline opcional</li>
+        </ul>
+        <p id="msg" aria-live="polite"></p>
+        <button id="btn" type="button">Probar JavaScript</button>
+      </section>
+    </main>
+
+    <script>
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('btn');
+
+      btn.addEventListener('click', () => {
+        msg.textContent = `Funciona. Hora: ${new Date().toLocaleTimeString()}`;
+      });
+    </script>
+  </body>
+</html>
